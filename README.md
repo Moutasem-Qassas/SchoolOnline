@@ -72,3 +72,17 @@ src/
     └── java/com/bootcamp/onlineschool/
         └── OnlineSchoolApplicationTests.java
 ```
+
+## Git and Github Foundations Lab
+
+This fork includes my practice work for the Git and GitHub collaboration workflow, completed as Lab 0 of the bootcamp.
+
+### Skills Practiced
+
+- Forking the instructor's repository and cloning my fork
+- Creating and working on a feature branch (`feature/git-github-foundations`)
+- Updating the existing `.gitignore` with environment and secret files (`.env`, `.env.local`)
+- Editing Markdown documentation
+- Reviewing changes with `git diff` before staging and committing
+- Pushing a branch to GitHub
+- Opening and merging a pull request
