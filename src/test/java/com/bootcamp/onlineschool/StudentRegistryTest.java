@@ -28,9 +28,9 @@ public class StudentRegistryTest {
     @BeforeEach
     public void setUp() {
         registry = new StudentRegistry();
-        student1 = new Student("STU001", "Alice Johnson", "alice@school.edu", 3.8);
-        student2 = new Student("STU002", "Bob Smith", "bob@school.edu", 3.5);
-        student3 = new Student("STU003", "Charlie Brown", "charlie@school.edu", 3.9);
+        student1 = new Student("STU001", "Alice Johnson", "alice@school.edu", 3.8, 23);
+        student2 = new Student("STU002", "Bob Smith", "bob@school.edu", 3.5, 23);
+        student3 = new Student("STU003", "Charlie Brown", "charlie@school.edu", 3.9, 23);
     }
     
     @Test
@@ -52,7 +52,7 @@ public class StudentRegistryTest {
     @Test
     @DisplayName("Should throw exception when adding student with invalid email")
     public void testAddStudentWithInvalidEmail() {
-        Student invalidStudent = new Student("STU004", "Invalid", "invalid-email");
+        Student invalidStudent = new Student("STU004", "Invalid", "invalid-email", 23);
         assertThrows(IllegalArgumentException.class, () -> registry.addStudent(invalidStudent));
     }
     
@@ -168,5 +168,91 @@ public class StudentRegistryTest {
         
         registry.clear();
         assertEquals(0, registry.getStudentCount());
+    }
+
+    @Test
+    @DisplayName("Should find student by exact email")
+    public void testFindStudentByEmail() {
+        registry.addStudent(student1);
+        Student found = registry.findStudentByEmail("alice@school.edu");
+        assertNotNull(found);
+        assertEquals("STU001", found.getStudentId());
+    }
+
+    @Test
+    @DisplayName("Should find student by email ignoring case")
+    public void testFindStudentByEmailIgnoreCase() {
+        registry.addStudent(student1);
+        Student found = registry.findStudentByEmail("ALICE@SCHOOL.EDU");
+        assertNotNull(found);
+        assertEquals("STU001", found.getStudentId());
+    }
+
+    @Test
+    @DisplayName("Should return null when email not found")
+    public void testFindStudentByEmailNotFound() {
+        assertNull(registry.findStudentByEmail("nobody@school.edu"));
+        assertNull(registry.findStudentByEmail(null));
+    }
+
+    @Test
+    @DisplayName("Should find students in GPA range with inclusive boundaries")
+    public void testGpaRangeInclusive() {
+        registry.addStudent(student1);
+        registry.addStudent(student2);
+        registry.addStudent(student3);
+
+        List<Student> result = registry.findStudentsByGpaRange(3.5, 3.8);
+
+        assertEquals(2, result.size());
+        assertTrue(result.contains(student1));
+        assertTrue(result.contains(student2));
+    }
+
+    @Test
+    @DisplayName("Should return empty list when no GPA matches")
+    public void testGpaRangeNoMatches() {
+        registry.addStudent(student1);
+        assertTrue(registry.findStudentsByGpaRange(0.0, 1.0).isEmpty());
+    }
+
+    @Test
+    @DisplayName("Should return all students when range covers all GPAs")
+    public void testGpaRangeAllMatches() {
+        registry.addStudent(student1);
+        registry.addStudent(student2);
+        registry.addStudent(student3);
+        assertEquals(3, registry.findStudentsByGpaRange(0.0, 4.0).size());
+    }
+
+    @Test
+    @DisplayName("Should reject GPA range where min is greater than max")
+    public void testGpaRangeMinGreaterThanMax() {
+        assertThrows(IllegalArgumentException.class, () -> registry.findStudentsByGpaRange(3.9, 3.0));
+    }
+
+    @Test
+    @DisplayName("Should find students by email domain ignoring case")
+    public void testFindByEmailDomain() {
+        registry.addStudent(student1);
+        registry.addStudent(student2);
+
+        assertEquals(2, registry.findStudentsByEmailDomain("school.edu").size());
+        assertEquals(2, registry.findStudentsByEmailDomain("SCHOOL.EDU").size());
+        assertEquals(2, registry.findStudentsByEmailDomain("@school.edu").size());
+        assertTrue(registry.findStudentsByEmailDomain("gmail.com").isEmpty());
+    }
+
+    @Test
+    @DisplayName("Should reject null domain")
+    public void testFindByEmailDomainNull() {
+        assertThrows(IllegalArgumentException.class, () -> registry.findStudentsByEmailDomain(null));
+    }
+
+    @Test
+    @DisplayName("Should return empty lists for empty registry")
+    public void testFiltersOnEmptyRegistry() {
+        assertTrue(registry.findStudentsByGpaRange(0.0, 4.0).isEmpty());
+        assertTrue(registry.findStudentsByEmailDomain("school.edu").isEmpty());
     }
 }
