@@ -2,6 +2,14 @@
 
 A Spring Boot backend service for an online school management system designed to teach bootcamp students.
 
+## Bootcamp Lab Submissions
+
+| Lab | Branch | Pull Request |
+|---|---|---|
+| Lab 0: Git & GitHub Foundations | [main](https://github.com/Moutasem-Qassas/SchoolOnline/tree/main) | [PR #1](https://github.com/Moutasem-Qassas/SchoolOnline/pull/1) |
+| Lab 1: Java Fundamentals | [lab/java-1-fundamentals](https://github.com/Moutasem-Qassas/SchoolOnline/tree/lab/java-1-fundamentals) | [PR #2](https://github.com/Moutasem-Qassas/SchoolOnline/pull/2) |
+| Lab 2: JUnit Testing | [lab/junit-2-testing](https://github.com/Moutasem-Qassas/SchoolOnline/tree/lab/junit-2-testing) | [PR #3](https://github.com/Moutasem-Qassas/SchoolOnline/pull/3) |
+
 ## Features
 
 - Student and Teacher management (both inherit from User entity)
