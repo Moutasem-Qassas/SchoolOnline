@@ -102,6 +102,26 @@ public class StudentRegistry {
                 .filter(s -> s.getGpa() >= threshold)
                 .collect(Collectors.toList());
     }
+
+    public List<Student> findStudentsByGpaRange(double min, double max) {
+        if (min > max) {
+            throw new IllegalArgumentException("min must not be greater than max");
+        }
+        return students.stream()
+                .filter(s -> s.getGpa() >= min && s.getGpa() <= max)
+                .collect(Collectors.toList());
+    }
+
+    public List<Student> findStudentsByEmailDomain(String domain) {
+        if (domain == null) {
+            throw new IllegalArgumentException("Domain cannot be null");
+        }
+        String suffix = "@" + domain.toLowerCase(Locale.ROOT).replaceFirst("^@", "");
+        return students.stream()
+                .filter(s -> s.getEmail() != null
+                        && s.getEmail().toLowerCase(Locale.ROOT).endsWith(suffix))
+                .collect(Collectors.toList());
+    }
     
     /**
      * Display all students
