@@ -3,6 +3,7 @@ package com.bootcamp.onlineschool;
 import com.bootcamp.onlineschool.model.Student;
 import java.util.*;
 import java.util.stream.Collectors;
+import com.bootcamp.onlineschool.comparator.StudentGpaNameComparator;
 
 /**
  * StudentRegistry class demonstrating:
@@ -172,5 +173,61 @@ public class StudentRegistry {
     public void clear() {
         students.clear();
         studentMap.clear();
+    }
+
+    /**
+     * Counts students per letter grade based on GPA.
+     * A: 3.7+, B: 2.7+, C: 1.7+, D: 1.0+, F: below 1.0
+     */
+    public Map<String, Integer> getGpaDistribution() {
+        Map<String, Integer> distribution = new LinkedHashMap<>();
+        for (String grade : List.of("A", "B", "C", "D", "F")) {
+            distribution.put(grade, 0);
+        }
+        students.forEach(s -> distribution.merge(letterGrade(s.getGpa()), 1, Integer::sum));
+        return distribution;
+    }
+
+    private static String letterGrade(double gpa) {
+        if (gpa >= 3.7) return "A";
+        if (gpa >= 2.7) return "B";
+        if (gpa >= 1.7) return "C";
+        if (gpa >= 1.0) return "D";
+        return "F";
+    }
+
+    /**
+     * Returns the top N students by GPA; ties are broken by name.
+     */
+    public List<Student> getTopStudents(int n) {
+        if (n < 0) {
+            throw new IllegalArgumentException("n must not be negative");
+        }
+        return students.stream()
+                .sorted(new StudentGpaNameComparator())
+                .limit(n)
+                .collect(Collectors.toList());
+    }
+
+    /**
+     * Returns students whose GPA is at or above the given percentile (nearest-rank method).
+     */
+    public List<Student> getStudentsByGpaPercentile(double percentile) {
+        if (percentile < 0 || percentile > 100) {
+            throw new IllegalArgumentException("Percentile must be between 0 and 100");
+        }
+        if (students.isEmpty()) {
+            return new ArrayList<>();
+        }
+        double[] sortedGpas = students.stream()
+                .mapToDouble(Student::getGpa)
+                .sorted()
+                .toArray();
+        int rank = Math.max(1, (int) Math.ceil(percentile / 100.0 * sortedGpas.length));
+        double threshold = sortedGpas[rank - 1];
+        return students.stream()
+                .filter(s -> s.getGpa() >= threshold)
+                .sorted(new StudentGpaNameComparator())
+                .collect(Collectors.toList());
     }
 }
