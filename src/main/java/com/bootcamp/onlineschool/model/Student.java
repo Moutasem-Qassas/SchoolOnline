@@ -2,6 +2,9 @@ package com.bootcamp.onlineschool.model;
 
 import java.util.Locale;
 import java.util.Objects;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 /**
  * Student class demonstrating:
@@ -16,6 +19,7 @@ public class Student {
     private String email;
     private double gpa;
     private int age;
+    private final List<Course> enrolledCourses = new ArrayList<>();
     
     // Constructor with required fields
     public Student(String studentId, String name, String email, int age) {
@@ -78,6 +82,30 @@ public class Student {
 
     public void setAge(int age) {
         this.age = validateAge(age);
+    }
+
+    public boolean enrollInCourse(Course course) {
+        if (course == null) {
+            throw new IllegalArgumentException("Course cannot be null");
+        }
+        if (enrolledCourses.contains(course)) {
+            return false;
+        }
+        return enrolledCourses.add(course);
+    }
+
+    public boolean dropCourse(String courseId) {
+        return enrolledCourses.removeIf(c -> c.getCourseId().equals(courseId));
+    }
+
+    public List<Course> getEnrolledCourses() {
+        return Collections.unmodifiableList(enrolledCourses);
+    }
+
+    public int getTotalCredits() {
+        return enrolledCourses.stream()
+                .mapToInt(Course::getCredits)
+                .sum();
     }
 
     private static int validateAge(int age) {

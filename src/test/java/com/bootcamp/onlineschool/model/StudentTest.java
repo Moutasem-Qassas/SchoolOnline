@@ -158,4 +158,46 @@ public class StudentTest {
         assertFalse(new Student("STU025", "F", "invalid", 20).isValidEmail());
         assertFalse(new Student("STU026", "G", "x@notschool.edu", 20).isValidEmail());
     }
+
+    @Test
+    @DisplayName("Should enroll in course and sum credits")
+    public void testEnrollAndTotalCredits() {
+        assertTrue(student.enrollInCourse(new Course("CS101", "Java", 3)));
+        assertTrue(student.enrollInCourse(new Course("MA201", "Math", 4)));
+
+        assertEquals(2, student.getEnrolledCourses().size());
+        assertEquals(7, student.getTotalCredits());
+    }
+
+    @Test
+    @DisplayName("Should prevent duplicate enrollment")
+    public void testDuplicateEnrollment() {
+        student.enrollInCourse(new Course("CS101", "Java", 3));
+
+        assertFalse(student.enrollInCourse(new Course("CS101", "Java", 3)));
+        assertEquals(1, student.getEnrolledCourses().size());
+    }
+
+    @Test
+    @DisplayName("Should drop enrolled course")
+    public void testDropCourse() {
+        student.enrollInCourse(new Course("CS101", "Java", 3));
+
+        assertTrue(student.dropCourse("CS101"));
+        assertTrue(student.getEnrolledCourses().isEmpty());
+        assertEquals(0, student.getTotalCredits());
+    }
+
+    @Test
+    @DisplayName("Should return false when dropping non-enrolled course")
+    public void testDropNonExistentCourse() {
+        assertFalse(student.dropCourse("XX999"));
+    }
+
+    @Test
+    @DisplayName("Should not allow modifying enrolled courses list directly")
+    public void testEnrolledCoursesIsReadOnly() {
+        assertThrows(UnsupportedOperationException.class,
+                () -> student.getEnrolledCourses().add(new Course("CS101", "Java", 3)));
+    }
 }
