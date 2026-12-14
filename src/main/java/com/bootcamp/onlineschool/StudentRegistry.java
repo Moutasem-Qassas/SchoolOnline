@@ -62,6 +62,19 @@ public class StudentRegistry {
                 .filter(s -> s.getName().toLowerCase().contains(name.toLowerCase()))
                 .collect(Collectors.toList());
     }
+
+    /**
+     * Finds a student by email, ignoring case.
+     */
+    public Student findStudentByEmail(String email) {
+        if (email == null) {
+            return null;
+        }
+        return students.stream()
+                .filter(s -> email.equalsIgnoreCase(s.getEmail()))
+                .findFirst()
+                .orElse(null);
+    }
     
     /**
      * Get all students sorted by name
