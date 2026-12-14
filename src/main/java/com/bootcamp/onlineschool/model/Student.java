@@ -5,6 +5,7 @@ import java.util.Objects;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Student class demonstrating:
@@ -106,6 +107,36 @@ public class Student {
         return enrolledCourses.stream()
                 .mapToInt(Course::getCredits)
                 .sum();
+    }
+
+    public double calculateGpa(Map<Course, String> grades) {
+        if (grades == null) {
+            throw new IllegalArgumentException("Grades cannot be null");
+        }
+        double totalPoints = 0.0;
+        int totalCredits = 0;
+        for (Map.Entry<Course, String> entry : grades.entrySet()) {
+            int credits = entry.getKey().getCredits();
+            totalPoints += gradePoints(entry.getValue()) * credits;
+            totalCredits += credits;
+        }
+        double newGpa = totalCredits == 0 ? 0.0 : totalPoints / totalCredits;
+        setGpa(newGpa);
+        return newGpa;
+    }
+
+    private static double gradePoints(String grade) {
+        if (grade == null) {
+            throw new IllegalArgumentException("Grade cannot be null");
+        }
+        return switch (grade.trim().toUpperCase(Locale.ROOT)) {
+            case "A" -> 4.0;
+            case "B" -> 3.0;
+            case "C" -> 2.0;
+            case "D" -> 1.0;
+            case "F" -> 0.0;
+            default -> throw new IllegalArgumentException("Invalid grade: " + grade);
+        };
     }
 
     private static int validateAge(int age) {
