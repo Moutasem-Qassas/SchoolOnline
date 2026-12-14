@@ -14,55 +14,36 @@ import java.util.Map;
  * - toString() method
  * - equals() and hashCode() methods
  */
-public class Student {
-    private String studentId;
-    private String name;
-    private String email;
+public class Student extends User{
     private double gpa;
     private int age;
     private final List<Course> enrolledCourses = new ArrayList<>();
     
     // Constructor with required fields
     public Student(String studentId, String name, String email, int age) {
-        this.studentId = studentId;
-        this.name = name;
-        this.email = email;
+        super(studentId, name, email);
         this.gpa = 0.0;
         this.age = validateAge(age);
     }
     
     // Constructor with all fields
     public Student(String studentId, String name, String email, double gpa, int age) {
-        this.studentId = studentId;
-        this.name = name;
-        this.email = email;
+        super(studentId, name, email);
         this.gpa = gpa;
         this.age = validateAge(age);
     }
     
     // Getters and Setters
     public String getStudentId() {
-        return studentId;
+        return getId();
     }
-    
+
     public void setStudentId(String studentId) {
-        this.studentId = studentId;
+        setId(studentId);
     }
-    
-    public String getName() {
-        return name;
-    }
-    
-    public void setName(String name) {
-        this.name = name;
-    }
-    
-    public String getEmail() {
-        return email;
-    }
-    
-    public void setEmail(String email) {
-        this.email = email;
+    @Override
+    public String getRole() {
+        return "Student";
     }
     
     public double getGpa() {
@@ -148,6 +129,7 @@ public class Student {
 
     // Validate email format
     public boolean isValidEmail() {
+        String email = getEmail();
         return email != null
                 && email.contains("@")
                 && email.contains(".")
@@ -157,19 +139,6 @@ public class Student {
     @Override
     public String toString() {
         return String.format("Student{id='%s', name='%s', email='%s', gpa=%.2f, age=%d}",
-                studentId, name, email, gpa, age);
-    }
-    
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        Student student = (Student) o;
-        return Objects.equals(studentId, student.studentId);
-    }
-    
-    @Override
-    public int hashCode() {
-        return Objects.hash(studentId);
+                getStudentId(), getName(), getEmail(), gpa, age);
     }
 }
