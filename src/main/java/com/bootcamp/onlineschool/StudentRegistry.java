@@ -122,6 +122,18 @@ public class StudentRegistry {
                         && s.getEmail().toLowerCase(Locale.ROOT).endsWith(suffix))
                 .collect(Collectors.toList());
     }
+
+    /**
+     * Returns all students sorted with the given comparator.
+     */
+    public List<Student> getAllStudentsSorted(Comparator<Student> comparator) {
+        if (comparator == null) {
+            throw new IllegalArgumentException("Comparator cannot be null");
+        }
+        return students.stream()
+                .sorted(comparator)
+                .collect(Collectors.toList());
+    }
     
     /**
      * Display all students
