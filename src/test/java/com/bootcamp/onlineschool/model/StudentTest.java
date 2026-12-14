@@ -21,7 +21,7 @@ public class StudentTest {
     
     @BeforeEach
     public void setUp() {
-        student = new Student("STU001", "John Doe", "john@school.edu");
+        student = new Student("STU001", "John Doe", "john@school.edu", 35);
     }
     
     @Test
@@ -39,7 +39,7 @@ public class StudentTest {
     public void testEmailValidation() {
         assertTrue(student.isValidEmail());
         
-        Student invalidStudent = new Student("STU002", "Jane Doe", "invalid-email");
+        Student invalidStudent = new Student("STU002", "Jane Doe", "invalid-email", 20);
         assertFalse(invalidStudent.isValidEmail());
     }
     
@@ -88,11 +88,57 @@ public class StudentTest {
     @Test
     @DisplayName("Should compare students by ID")
     public void testEqualsAndHashCode() {
-        Student student2 = new Student("STU001", "Different Name", "different@school.edu");
-        Student student3 = new Student("STU002", "John Doe", "john@school.edu");
+        Student student2 = new Student("STU001", "Different Name", "different@school.edu",22);
+        Student student3 = new Student("STU002", "John Doe", "john@school.edu", 22);
         
         assertEquals(student, student2);
         assertNotEquals(student, student3);
         assertEquals(student.hashCode(), student2.hashCode());
+    }
+
+    @Test
+    @DisplayName("Should accept valid ages at boundaries and middle")
+    public void testValidAges() {
+        assertEquals(16, new Student("STU010", "Min Age", "min@school.edu", 16).getAge());
+        assertEquals(50, new Student("STU011", "Mid Age", "mid@school.edu", 50).getAge());
+        assertEquals(100, new Student("STU012", "Max Age", "max@school.edu", 100).getAge());
+    }
+
+    @Test
+    @DisplayName("Should reject invalid ages in constructor")
+    public void testInvalidAgeInConstructor() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new Student("STU013", "Too Young", "young@school.edu", 15));
+        assertThrows(IllegalArgumentException.class,
+                () -> new Student("STU014", "Too Old", "old@school.edu", 101));
+        assertThrows(IllegalArgumentException.class,
+                () -> new Student("STU015", "Negative", "neg@school.edu", -5));
+    }
+
+    @Test
+    @DisplayName("Should reject invalid ages in GPA constructor")
+    public void testInvalidAgeInGpaConstructor() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new Student("STU016", "Too Young", "young@school.edu", 3.0, 15));
+    }
+
+    @Test
+    @DisplayName("Should update age through setter")
+    public void testAgeSetter() {
+        student.setAge(16);
+        assertEquals(16, student.getAge());
+
+        student.setAge(100);
+        assertEquals(100, student.getAge());
+    }
+
+    @Test
+    @DisplayName("Should reject invalid age in setter and keep previous age")
+    public void testInvalidAgeInSetter() {
+        assertThrows(IllegalArgumentException.class, () -> student.setAge(15));
+        assertThrows(IllegalArgumentException.class, () -> student.setAge(101));
+        assertThrows(IllegalArgumentException.class, () -> student.setAge(-5));
+
+        assertEquals(35, student.getAge());
     }
 }
