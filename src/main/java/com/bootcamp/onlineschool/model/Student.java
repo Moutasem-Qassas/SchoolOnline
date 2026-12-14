@@ -1,5 +1,6 @@
 package com.bootcamp.onlineschool.model;
 
+import java.util.Locale;
 import java.util.Objects;
 
 /**
@@ -88,7 +89,10 @@ public class Student {
 
     // Validate email format
     public boolean isValidEmail() {
-        return email != null && email.contains("@") && email.contains(".");
+        return email != null
+                && email.contains("@")
+                && email.contains(".")
+                && email.toLowerCase(Locale.ROOT).endsWith("@school.edu");
     }
     
     @Override

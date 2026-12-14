@@ -141,4 +141,21 @@ public class StudentTest {
 
         assertEquals(35, student.getAge());
     }
+
+    @Test
+    @DisplayName("Should accept school.edu emails")
+    public void testValidSchoolEmails() {
+        assertTrue(new Student("STU020", "A", "student@school.edu", 20).isValidEmail());
+        assertTrue(new Student("STU021", "B", "john.doe@school.edu", 20).isValidEmail());
+        assertTrue(new Student("STU022", "C", "JOHN@SCHOOL.EDU", 20).isValidEmail());
+    }
+
+    @Test
+    @DisplayName("Should reject emails outside school.edu")
+    public void testInvalidSchoolEmails() {
+        assertFalse(new Student("STU023", "D", "student@gmail.com", 20).isValidEmail());
+        assertFalse(new Student("STU024", "E", "student@school.com", 20).isValidEmail());
+        assertFalse(new Student("STU025", "F", "invalid", 20).isValidEmail());
+        assertFalse(new Student("STU026", "G", "x@notschool.edu", 20).isValidEmail());
+    }
 }
